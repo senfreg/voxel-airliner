@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Voxel Airliner — Ring Run &amp; Runway Landing</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #0b1219;
+    overflow: hidden;
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  }
+  #game-root {
+    width: 100vw; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+  }
+  canvas {
+    display: block;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    image-rendering: auto;
+    background: #a8d9f7;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
+  }
+</style>
+</head>
+<body>
+  <div id="game-root"></div>
+  <script src="game.js"></script>
+</body>
+</html>
