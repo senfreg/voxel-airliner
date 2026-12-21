@@ -1,33 +1,20 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Voxel Airliner — Ring Run &amp; Runway Landing</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body {
-    width: 100%; height: 100%;
-    background: #0b1219;
-    overflow: hidden;
-    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
-  }
-  #game-root {
-    width: 100vw; height: 100vh;
-    display: flex; align-items: center; justify-content: center;
-  }
-  canvas {
-    display: block;
-    width: min(100vw, calc(100vh * 16 / 9));
-    height: min(100vh, calc(100vw * 9 / 16));
-    image-rendering: auto;
-    background: #a8d9f7;
-    box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
-  }
-</style>
-</head>
-<body>
-  <div id="game-root"></div>
-  <script src="game.js"></script>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Voxel Airliner</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><canvas id="c" width="1280" height="720"></canvas>
+<script src="src/constants.js"></script>
+<script src="src/config.js"></script>
+<script src="src/plane-controller.js"></script>
+<script src="src/mission.js"></script>
+<script src="src/world.js"></script>
+<script src="src/flight-model.js"></script>
+<script src="src/terrain-renderer.js"></script>
+<script src="src/plane-renderer.js"></script>
+<script src="src/cockpit-renderer.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/screens.js"></script>
+<script src="src/camera.js"></script>
+<script src="src/controls.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/main.js"></script>
+</body></html>
