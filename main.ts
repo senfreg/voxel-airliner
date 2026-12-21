@@ -1,8 +1,9 @@
 // Voxel Airliner entry, rebuilt around a PlaneController flight model: W/S throttle,
 // A/D roll, arrows pitch, Q/E yaw, C camera, G landing gear (no gear = crash on touchdown).
 // Detailed voxel airliner body in chase view, full pilot-seat panel in cockpit, bright coast.
-// Final polish: Voxel Airliner title, mission card kept fully in frame.
-// Four screenshots: cover chase airliner (gear down, gold ring), title routes + source
+// Final polish: Voxel Airliner title, mission card kept fully in frame, and on the
+// cover the nose is pitched up dead-centre on the gold ring ahead of it.
+// Four screenshots: cover chase airliner (gear down, nose centred on the gold ring), title routes + source
 // structure, cockpit instrument panel, smooth-landing runway finale.
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
