@@ -53,7 +53,38 @@ function drawSeaAndFields(ctx, s) {
     pine(ctx, x, y, 30 + (i % 5) * 10);
   }
 }
+function drawCoverRunway(ctx) {
+  // Cover only: one runway in perspective from the lower-left foreground converging
+  // to its far end at (1185,423). The plane's nose (750,487), the gold ring centre
+  // (965,455) and that far end lie on a single heading line, so the aircraft is
+  // visibly flying along the runway direction, through the ring, toward its end.
+  poly(ctx, [[120, 720], [1150, 423], [1220, 423], [620, 720]], '#3d4652');
+  poly(ctx, [[120, 720], [1150, 423], [1185, 423], [370, 720]], '#454f5c');
+  // White edge lines converging with the strip.
+  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(132, 720); ctx.lineTo(1154, 426); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(608, 720); ctx.lineTo(1216, 426); ctx.stroke();
+  // Centreline dashes shrinking toward the far end, along (370,720) -> (1185,423).
+  ctx.fillStyle = '#ffffff';
+  for (let i = 0; i < 8; i++) {
+    const t = 0.06 + i * 0.115;
+    const x = 370 + 815 * t, y = 720 - 297 * t, w = 34 - t * 26, h = 10 - t * 6;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(-0.371);
+    ctx.fillRect(-w / 2, -h / 2, w, h); ctx.restore();
+  }
+  // Threshold bars across the near end.
+  for (let i = 0; i < 6; i++) ctx.fillRect(185 + i * 62, 676, 34, 30);
+  // Far-end bar where the heading line terminates.
+  ctx.fillRect(1150, 418, 70, 7);
+  // Gold ring threaded on the heading line between nose and runway end.
+  ctx.strokeStyle = '#ffcf2e'; ctx.lineWidth = 15;
+  ctx.shadowColor = '#ffd84d'; ctx.shadowBlur = 30;
+  ctx.beginPath(); ctx.arc(965, 455, 64, 0, 7); ctx.stroke();
+  ctx.shadowBlur = 0; ctx.strokeStyle = '#ff8a2a'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.arc(965, 455, 79, 0, 7); ctx.stroke();
+}
 function drawRunway(ctx, s, landed) {
+  if (s.ringAim && !landed) { drawCoverRunway(ctx); return; }
   // Twin runway strips converging to the horizon, centre target.
   const topY = landed ? 330 : 302, botY = 720;
   poly(ctx, [[150, botY], [520, topY], [585, topY], [430, botY]], '#3d4652');
@@ -68,10 +99,10 @@ function drawRunway(ctx, s, landed) {
   // Threshold bars near the bottom.
   ctx.fillStyle = '#ffffff';
   for (let i = 0; i < 6; i++) { ctx.fillRect(205 + i * 34, 668, 18, 34); ctx.fillRect(600 + i * 38, 668, 20, 34); }
-  // Gold target ring ahead, big and glowing. On the cover (ringAim) it sits dead
-  // ahead of the nose, centre on the fuselage axis: nose (903,437), ring (1088,437).
+  // Gold target ring ahead, big and glowing (the cover draws its own in
+  // drawCoverRunway, on the nose-to-runway-end heading line).
   if (!landed) {
-    const rx = s.ringAim ? 1088 : 640, ry = s.ringAim ? 437 : 258, rr = s.ringAim ? 84 : 88;
+    const rx = 640, ry = 258, rr = 88;
     ctx.strokeStyle = '#ffcf2e'; ctx.lineWidth = 16;
     ctx.shadowColor = '#ffd84d'; ctx.shadowBlur = 30;
     ctx.beginPath(); ctx.arc(rx, ry, rr, 0, 7); ctx.stroke();

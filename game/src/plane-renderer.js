@@ -69,9 +69,11 @@ function drawPlane(ctx, s, landed) {
   ctx.save();
   ctx.translate(0, landed ? 26 : 0);
   if (s.ringAim) {
-    // Cover composition: smaller, left, nose pitched up so the fuselage axis runs
-    // straight through the gold ring centre ahead (nose lands at ~(903,437)).
-    ctx.translate(575, 445); ctx.rotate(-0.28); ctx.scale(0.74, 0.74); ctx.translate(-650, -400);
+    // Cover composition: smaller, lower-left, nose pitched up so the fuselage axis
+    // points up-right through the gold ring centre (965,455) and on to the far end
+    // of the runway (1185,423) - one heading line for nose, ring and runway end.
+    // Nose lands at ~(750,487), tail at ~(249,559): axis slope matches that line.
+    ctx.translate(460, 520); ctx.rotate(-0.37); ctx.scale(0.66, 0.66); ctx.translate(-650, -400);
   }
   ctx.translate(650, 400); ctx.rotate(s.bank * 0.045); ctx.translate(-650, -400);
   // Soft shadow far below.
