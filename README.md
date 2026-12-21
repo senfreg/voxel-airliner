@@ -1,6 +1,6 @@
 # Voxel Airliner
 
-[![make.fun](https://img.shields.io/badge/make.fun-bounty-blue)](https://make.fun/bounty/best-flight-game-20261220-1200)
+![best-flight-game](https://make.fun/badge/best-flight-game-20261220-1200.svg) ![rank](https://make.fun/badge/best-flight-game-20261220-1200/senfreg/voxel-airliner/rank.svg) ![reward](https://make.fun/badge/best-flight-game-20261220-1200/senfreg/voxel-airliner/reward.svg) [![make.fun](https://img.shields.io/badge/make.fun-bounty-blue)](https://make.fun/bounty/best-flight-game-20261220-1200)
 
 Original zero-dependency voxel flight game: white voxel airliner, gold navigation ring,
 coast, forest and runway, chase view and pilot-seat cockpit view. Everything is generated
