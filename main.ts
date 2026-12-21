@@ -1,10 +1,21 @@
-// Voxel Airliner: bright voxel coast, chase + cockpit views, gold ring, runway landing.
-// W/S throttle, A/D roll, arrows pitch, Q/E yaw, C camera, G gear. Source in src/ by
-// responsibility (constants/math/renderer/world/plane/camera/controls/mission/hud/main);
-// game/ is the compiled offline static build. This root program hands the entry in: it
-// copies game/ and screenshots/ beside this file to /output and writes dossier.json with
-// the vendored make.fun library. Serve locally with `node serve.ts` (http://localhost:8080).
-// Outside the grader: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// Voxel Airliner entry, rebuilt around a PlaneController flight model: W/S throttle,
+// A/D roll, arrows pitch, Q/E yaw, C camera, G landing gear (no gear = crash on touchdown).
+// Detailed voxel airliner body in chase view, full pilot-seat panel in cockpit, bright coast.
+// Final polish: Voxel Airliner title, mission card kept fully in frame.
+// Four screenshots: cover chase airliner (gear down, gold ring), title routes + source
+// structure, cockpit instrument panel, smooth-landing runway finale.
+// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
+// modules, no library and no network request), and the program hands it in. It copies game/ and
+// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
+// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
+// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
+// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
+// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
+// in screenshots/ (the first by name is the cover) and run it.
+//
+// Serve it locally with `node serve.ts`, then open http://localhost:8080.
+// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
+//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
@@ -25,7 +36,6 @@ if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), joi
 // scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993 files in game/ or 48 MiB of game
 // files, in all, or a path under game/ over 1000 bytes: game/ counts beside /output's own 1000-entry cap, its
 // screenshots/ and dossier.json).
-// Caps mirror the scorer gate; screenshots are 4 JPEGs under 256 KiB by construction.
 const caps: DossierCaps = {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
