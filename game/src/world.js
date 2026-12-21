@@ -1,0 +1,1 @@
+function makeWorld(){let trees=[],clouds=[],rings=[];for(let i=0;i<140;i++)trees.push({x:(i*173)%1600-800,z:20+(i*97)%900,s:18+(i%5)*7});for(let i=0;i<36;i++)clouds.push({x:(i*211)%1500-750,y:60+(i*53)%220,z:40+(i*131)%800,s:40+(i%4)*22});for(let i=0;i<36;i++)rings.push({x:Math.sin(i*1.7)*260,y:230+Math.cos(i*1.3)*90,z:120+i*55,done:false});return{trees,clouds,rings}}
